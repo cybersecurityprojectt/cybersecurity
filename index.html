@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dijital Mahremiyet ve Sosyal Medya Güvenliği</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <div id="visitor-counter">
+    <span>👤</span>
+    <span id="visitor-count">0</span>
+</div>
+
+<div id="visitor-counter">
+    <span>👥</span>
+    <span id="visitor-count">0</span>
+</div>
+    <canvas id="matrix-bg"></canvas>
+    
+    <div id="content-blur"></div>
+    <div id="content-container">
+    
+        <div class="tab-menu">
+            <button onclick="openTab('ana-sayfa')" id="defaultOpen" class="active">Ana Sayfa</button>
+            <button onclick="openTab('bilgi-merkezi')">Bilgi Merkezi</button>
+            <button onclick="openTab('testler')">Testler</button>
+            <button onclick="openTab('vaka-ornekleri')">Vaka Örnekleri</button>
+            <button onclick="openTab('infografikler')">İnfografikler</button>
+            <button onclick="openTab('kose')">Öğrenci & Veli Köşesi</button>
+            <button onclick="openTab('iletisim')">İletişim</button>
+        </div>
+
+        <div id="ana-sayfa" class="tab-content active">
+            <h1>Sosyal Medya Güvenliğin Ne Kadar Sağlam?</h1>
+            <p>Dijital dünyada kişisel verilerinizi nasıl koruyacağınızı öğrenmek ister misiniz? Bu site, dijital mahremiyet ve sosyal medya güvenliği konusunda farkındalık yaratmayı amaçlayan bir rehberdir. Gelin, siber riskleri birlikte tanıyalım ve kendimizi korumayı öğrenelim.</p>
+            <div class="button-group">
+                <button onclick="openTab('testler')">Teste Başla</button>
+                <button onclick="openTab('bilgi-merkezi')">Bilgi Merkezi</button>
+                <button onclick="openTab('vaka-ornekleri')">Vaka Örnekleri</button>
+                <button onclick="openTab('infografikler')">İnfografikler</button>
+            </div>
+        </div>
+        
+        <div id="bilgi-merkezi" class="tab-content">
+            <h2>Bilgi Merkezi: Eğitici İçerikler</h2>
+            <hr>
+            <h3>Güçlü Şifre Nasıl Oluşturulur?</h3>
+            <ul>
+                <li>En az 12 karakter kullanın.</li>
+                <li>Büyük harf, küçük harf, rakam ve sembolleri karıştırın.</li>
+                <li>Kişisel bilgileri (doğum tarihi, isim gibi) şifrenizde kullanmaktan kaçının.</li>
+            </ul>
+            <hr>
+            <h3>İki Aşamalı Doğrulama (2FA) Nedir?</h3>
+            <p>2FA, şifrenizin yanında ek bir güvenlik katmanı sağlar. Bu sayede şifreniz çalınsa bile, ikinci bir doğrulama adımı olmadan hesabınıza erişilemez.</p>
+            <ul>
+                <li>SMS doğrulama</li>
+                <li>Uygulama tabanlı doğrulama (Google Authenticator, Authy vb.)</li>
+            </ul>
+            <hr>
+            <h3>Phishing (Oltalama) Saldırıları</h3>
+            <p>Siber suçluların sahte e-postalar, mesajlar veya web siteleri aracılığıyla kişisel bilgilerinizi çalma girişimidir.</p>
+            <ul>
+                <li>Şüpheli görünen e-posta ve sahte link örneklerini tanıyın.</li>
+                <li>Göndericiyi ve URL'yi kontrol ederek kendinizi koruyun.</li>
+            </ul>
+            <hr>
+            <h3>Konum Paylaşımının Riskleri</h3>
+            <p>Paylaştığınız konum bilgileri, kişisel güvenliğinizi tehdit edebilir.</p>
+            <ul>
+                <li>Özel hayatınızın açığa çıkması riski.</li>
+                <li>Ev veya okul gibi bilgilerin ifşası ve takip edilme riski.</li>
+            </ul>
+        </div>
+
+        <div id="testler" class="tab-content">
+            <h2>Testler: Bilgi Seviyeni Ölç</h2>
+            
+             <div id="on-test-section" class="quiz-section">
+            <h3>Ön Test: Güvenlik Seviyen Ne?</h3>
+             <p>Bu kısa test, mevcut dijital güvenlik bilginizi ölçmek için hazırlandı.</p>
+             <form id="on-test-form">
+              <p><b>1. Aynı şifreyi birden fazla platformda kullanıyor musun?</b></p>
+             <label><input type="radio" name="q1" value="hayir"> Evet</label>
+             <label><input type="radio" name="q1" value="evet"> Hayır</label>
+        
+             <p><b>2. Sosyal medya hesabında iki aşamalı doğrulama açık mı?</b></p>
+             <label><input type="radio" name="q2" value="evet"> Evet</label>
+             <label><input type="radio" name="q2" value="hayir"> Hayır</label>
+
+             <p><b>3. Profilin herkese açık mı?</b></p>
+             <label><input type="radio" name="q3" value="hayir"> Evet</label>
+             <label><input type="radio" name="q3" value="evet"> Hayır</label>
+        
+             <p><b>4. Son 6 ayda şifreni değiştirdin mi?</b></p>
+             <label><input type="radio" name="q4" value="evet"> Evet</label>
+              <label><input type="radio" name="q4" value="hayir"> Hayır</label>
+        
+             <p><b>5. Paylaşımlarında düzenli olarak konum kullanıyor musun?</b></p>
+             <label><input type="radio" name="q5" value="hayir"> Evet</label>
+            <label><input type="radio" name="q5" value="evet"> Hayır</label>
+            </form>
+         <div class="button-group">
+          <button onclick="submitQuiz('on-test')">Testi Bitir</button>
+            </div>
+           <div id="on-test-result" class="result-box" style="display: none;"></div>
+                  </div>
+
+            <hr>
+
+            <div id="son-test-section" class="quiz-section">
+                <h3>Son Test: Artık Uzmansın!</h3>
+                <p>Bilgi Merkezi'nden öğrendiklerinle şimdi bilgilerini test etme zamanı. Bakalım dijital güvenliği ne kadar içselleştirmişsin?</p>
+                <form id="son-test-form">
+                    <p><b>1. Bir phishing (oltalama) saldırısını nasıl anlarsınız?</b></p>
+                    <label><input type="radio" name="q1" value="b"> a) E-posta adresi tanıdık geliyorsa</label>
+                    <label><input type="radio" name="q1" value="a"> b) Şüpheli linklere ve gönderici adresine dikkat ederek</label>
+                    <label><input type="radio" name="q1" value="c"> c) E-postanın acil bir bildirim içermesiyle</label>
+                    
+                    <p><b>2. Güçlü bir şifrenin en az kaç karakterden oluşması önerilir?</b></p>
+                    <label><input type="radio" name="q2" value="a"> a) 8 karakter</label>
+                    <label><input type="radio" name="q2" value="b"> b) 10 karakter</label>
+                    <label><input type="radio" name="q2" value="c"> c) 12 karakter</label>
+
+                    <p><b>3. İki Aşamalı Doğrulama (2FA) ne işe yarar?</b></p>
+                    <label><input type="radio" name="q3" value="a"> a) Hesabınızın güvenliğini artırır, şifreniz çalınsa bile erişimi engeller</label>
+                    <label><input type="radio" name="q3" value="b"> b) Profilinize kimlerin baktığını gösterir</label>
+                    <label><input type="radio" name="q3" value="c"> c) Sadece profil fotoğrafınızı korur</label>
+                </form>
+                <div class="button-group">
+                    <button onclick="submitQuiz('son-test')">Testi Bitir</button>
+                </div>
+                <div id="son-test-result" class="result-box" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div id="vaka-ornekleri" class="tab-content">
+            <h2>Vaka Örnekleri: Gerçek Hayattan Senaryolar</h2>
+            <hr>
+            <div class="case-study">
+                <h3>Vaka 1: Şifre İpucu Olarak Kullanılan Doğum Tarihi</h3>
+                <p>Bir öğrenci, Instagram'da doğum gününü büyük bir coşkuyla kutlar. Hesabı birkaç gün sonra çalınır, çünkü şifresi olarak doğum tarihini kullanmıştır. Siber suçlu, bu bilgiyi kolayca tahmin etmiştir.</p>
+                <p>👉 <strong>Bu duruma düşmemek için:</strong> Şifrelerinizde doğum tarihi, isim veya evcil hayvan adı gibi kolay tahmin edilebilir kişisel bilgileri kullanmayın. Güçlü şifre oluşturma yöntemlerini uygulayın.</p>
+            </div>
+            <div class="case-study">
+                <h3>Vaka 2: Açık Profilde İfşa Olan Okul Bilgisi</h3>
+                <p>Açık bir sosyal medya profiline sahip bir kullanıcı, okul formasıyla çekilmiş bir fotoğrafını paylaşır. Bu durum, hem konumunun hem de okuduğu okulun kötü niyetli kişiler tarafından ifşa olmasına neden olur.</p>
+                <p>👉 <strong>Bu duruma düşmemek için:</strong> Profilinizi herkese açık yerine "sadece arkadaşlar" veya "özel" olarak ayarlayın. Okul, iş yeri gibi bilgileri herkese açık şekilde paylaşmaktan kaçının.</p>
+            </div>
+            <div class="case-study">
+                <h3>Vaka 3: Tanımadığı Kişileri Kabul Etme Tuzağı</h3>
+                <p>Bir kullanıcı, takipçi sayısını artırmak için tanımadığı kişilerin takip isteklerini kabul eder. Bir süre sonra, bu kişilerden biri tarafından dolandırıcılık veya kimlik avı (phishing) mesajları alır.</p>
+                <p>👉 <strong>Bu duruma düşmemek için:</strong> Yalnızca tanıdığınız ve güvendiğiniz kişilerin takip isteklerini kabul edin. Şüpheli görünen mesajlara ve linklere karşı her zaman dikkatli olun.</p>
+            </div>
+        </div>
+        
+        <div id="infografikler" class="tab-content">
+            <h2>İnfografikler & Görseller</h2>
+            <p>Görsel rehberlerimizle dijital güvenliğinizi kolayca öğrenin.</p>
+            <div class="visual-content">
+                <h3>10 Altın Kural Posteri</h3>
+                <ul>
+                    <li>Şifrelerini asla paylaşma.</li>
+                    <li>İki Aşamalı Doğrulama (2FA) kullan.</li>
+                    <li>Konum paylaşımına dikkat et.</li>
+                    <li>Tanımadığın kişileri ekleme.</li>
+                    <li>Bilinmeyen linklere asla tıklama.</li>
+                    <li>Cihazlarını ve uygulamalarını güncel tut.</li>
+                    <li>Halka açık Wi-Fi ağlarında dikkatli ol.</li>
+                    <li>Sosyal medyada özel bilgilerini herkese açık tutma.</li>
+                    <li>Hesaplarını düzenli olarak kontrol et.</li>
+                    <li>Şifrelerini düzenli olarak değiştir.</li>
+                </ul>
+            </div>
+            <div class="visual-content">
+                <h3>Kısa Videolar / Animasyonlar</h3>
+                <p>Yakında eklenecek: Phishing saldırısının nasıl gerçekleştiğini gösteren animasyonlar ve "Güvenli şifre nasıl yapılır?" rehber videoları.</p>
+            </div>
+        </div>
+        
+        <div id="kose" class="tab-content">
+            <h2>Öğrenci & Veli Köşesi</h2>
+            <div class="section">
+                <h3>Öğrenciler İçin</h3>
+                <p>Sosyal medya kullanırken dikkat edilmesi gerekenler:</p>
+                <ul>
+                    <li>Siber zorbalıkla nasıl başa çıkacağını öğren.</li>
+                    <li>Paylaştığın her şeyin kalıcı olabileceğini unutma.</li>
+                    <li>Güvenliğin için hesap gizlilik ayarlarını kontrol et.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3>Veliler İçin</h3>
+                <p>Çocuklarınızın hesaplarını nasıl daha güvenli hale getirebilirsiniz:</p>
+                <ul>
+                    <li>Çocuğunuzla sosyal medya kullanımı hakkında açık bir iletişim kurun.</li>
+                    <li>Onlara dijital mahremiyetin önemini anlatın.</li>
+                    <li>Birlikte hesap ayarlarını gözden geçirin.</li>
+                </ul>
+            </div>
+        </div>
+
+         <div id="iletisim" class="tab-content">
+     <h2>İletişim & Katkı</h2>
+      <p>Proje ekibinin tanıtımı. Görüşlerinizi ve geri bildirimlerinizi bizimle paylaşmaktan çekinmeyin.</p>
+     <form id="contact-form">
+        <input type="text" id="contact-name" placeholder="Adınız Soyadınız (İsteğe bağlı)">
+        <input type="email" id="contact-email" placeholder="E-posta Adresiniz (İsteğe bağlı)">
+        <textarea id="contact-message" rows="5" placeholder="Mesajınız..."></textarea>
+        <button type="submit">Gönder</button>
+      </form>
+     </div>
+          
+        
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

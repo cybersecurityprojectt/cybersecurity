@@ -1,0 +1,288 @@
+body {
+    font-family: 'Open Sans', sans-serif;
+}
+
+.tab-menu {
+    font-family: inherit; /* Menü fontunu korur */
+}
+
+#matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+#content-container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* İçeriği yatayda ortalar */
+    justify-content: flex-start; /* İçeriği dikeyde en üste hizalar */
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: rgba(0, 0, 0, 0.123);
+    border: 0px solid rgba(0, 0, 0, 0.281);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.11);
+    border-radius: 8px;
+    overflow-y: auto;
+    max-height: calc(100vh - 120px);
+}
+
+#content-blur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.253); /* Açık renkli blur efekti */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: -1;
+}
+
+/* Genel Sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Menü Çubuğu */
+.tab-menu {
+    border-bottom: none; /* Bu, çizgiyi kaldırır */
+}
+
+.tab-menu button {
+    background: none;
+    border: none;
+    color: #555; /* Buton metin rengi koyu gri */
+    padding: 10px 20px;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: color 0.3s, text-shadow 0.3s;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.tab-menu button:hover {
+    color: #333;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+.tab-menu button.active {
+    color: #ffffff;
+    text-shadow: 0 0 8px #ffffff;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 8px;
+}
+
+.tab-content {
+    display: none;
+    width: 80%;
+    max-width: 900px;
+    padding: 40px;
+    text-align: left;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+h1, h2, h3 {
+    color: #333; /* Başlıklar koyu renk */
+    text-shadow: none;
+    font-weight: normal;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; color: #333; }
+
+p, ul {
+    line-height: 1.6;
+    color: #555; /* Paragraf metinleri koyu gri */
+}
+
+ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.quiz-section, .case-study, .visual-content, .section {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.quiz-section label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+    color: #555;
+}
+
+.quiz-section input[type="radio"] {
+    margin-right: 10px;
+}
+
+.button-group {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.button-group button {
+    background-color: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    text-transform: uppercase;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+.button-group button:hover {
+    background-color: #2563eb;
+}
+
+.result-box {
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #3b82f6;
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #333;
+    border-radius: 5px;
+}
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#contact-form input, #contact-form textarea {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid #ccc;
+    color: #333;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-family: Arial, sans-serif;
+    border-radius: 4px;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 20px 0;
+}
+
+/* Ziyaretçi Sayacı Güncellemesi: Yeni Beyaz Tema */
+#visitor-counter {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    color: #333; /* Metin rengi koyu */
+    font-size: 1.2rem;
+    background-color: rgba(255, 255, 255, 0); /* Açık, yarı saydam arka plan */
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.144);
+    display: center;
+    align-items: center;
+    gap: 10px;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    box-shadow: 0 0 15px rgb(255, 255, 255);
+    transition: box-shadow 0.3s ease-in-out, border-color 0.3s;
+}
+
+#visitor-counter i {
+    color: #ffffff; /* Vurgu rengi */
+}
+
+#visitor-counter:hover {
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+    border-color: #ffffff;
+}
+/* İzole Açılış Animasyonu Stilleri */
+.splash-screen-dynamic {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    z-index: 9999;
+    transition: opacity 1s ease-in-out;
+}
+
+.splash-screen-dynamic.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------- */
+/* RESPONSIVE TASARIM */
+/* ---------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .tab-menu {
+        padding: 5px 0;
+    }
+    .tab-menu button {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.2rem; }
+    .tab-content {
+        padding: 20px;
+    }
+    #content-container {
+        width: 95%;
+        margin-top: 60px;
+    }
+    #visitor-counter {
+        right: 10px;
+        top: 10px;
+        padding: 5px 8px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-menu {
+        flex-direction: column;
+        position: static;
+        width: 100%;
+    }
+    .tab-menu button {
+        padding: 10px;
+        font-size: 1rem;
+        border-bottom: 1px solid #ccc;
+    }
+    #content-container {
+        width: 98%;
+        padding: 10px;
+        border: none;
+        box-shadow: none;
+        margin-top: 10px;
+    }
+    #visitor-counter {
+        right: 5px;
+        top: 5px;
+        font-size: 0.9rem;
+        padding: 5px;
+    }
+}
